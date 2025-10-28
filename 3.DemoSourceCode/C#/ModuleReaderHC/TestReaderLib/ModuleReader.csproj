@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ModuleReader</AssemblyName>
+    <RootNamespace>RFID_MoudleReader</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <SupportedOSPlatforms>windows;macos;linux</SupportedOSPlatforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.0.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.0.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.0.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.0.6" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.0.6" />
+    <PackageReference Include="Avalonia.ReactiveUI" Version="11.0.6" />
+    <PackageReference Include="ReactiveUI" Version="20.1.1" />
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- RFID DLLs commented out - Windows-only, cause load errors on Mac -->
+  <!--
+  <ItemGroup>
+    <Reference Include="RFID_Reader_Cmds">
+      <HintPath>.\RFID_Reader_Cmds.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="RFID_Reader_Com">
+      <HintPath>.\RFID_Reader_Com.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ZedGraph">
+      <HintPath>zedgraph_dll_v515\ZedGraph.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  -->
+
+  <!-- BarChart temporarily removed for cross-platform compatibility -->
+  <!-- <ItemGroup>
+    <ProjectReference Include="..\BarChart\BarChart.csproj" />
+  </ItemGroup> -->
+
+  <!-- Windows DLLs not needed for Mac build -->
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Old Windows Forms files have been renamed to .old -->
+
+  <!-- Add required package for resources -->
+  <ItemGroup>
+    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,149 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:RFID_MoudleReader.ViewModels"
+        x:Class="RFID_MoudleReader.Views.MainWindow"
+        Width="1200" Height="800"
+        Title="RFID Module Reader - Mac Compatible"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Styles>
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Inter"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <!-- Menu Bar -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="Exit" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom" Background="#F0F0F0" BorderBrush="Gray" BorderThickness="0,1,0,0" Padding="5">
+            <TextBlock Text="{Binding StatusMessage}" 
+                       Foreground="{Binding StatusColor}"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- Main Content -->
+        <TabControl>
+            <TabItem Header="Connection &amp; Read EPC">
+                <ScrollViewer>
+                    <StackPanel Margin="10" Spacing="10">
+                        <!-- Connection Group -->
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Serial Port Connection" FontWeight="Bold" FontSize="14"/>
+                                
+                                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" Margin="0,0,0,10">
+                                    <TextBlock Text="Port:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                    <ComboBox Name="cbxPort" Grid.Row="0" Grid.Column="1" 
+                                              ItemsSource="{Binding AvailablePorts}"
+                                              SelectedItem="{Binding SelectedPort}"
+                                              Margin="5"/>
+                                    
+                                    <TextBlock Text="Baud Rate:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+                                    <ComboBox Name="cbxBaudRate" Grid.Row="1" Grid.Column="1"
+                                              ItemsSource="{Binding BaudRates}"
+                                              SelectedItem="{Binding SelectedBaudRate}"
+                                              Margin="5"/>
+                                    
+                                    <Button Name="btnConn" Grid.Row="2" Grid.Column="1" 
+                                            Content="{Binding ConnectButtonText}"
+                                            Command="{Binding ConnectCommand}"
+                                            HorizontalAlignment="Right"
+                                            Width="120"
+                                            Margin="5"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Inventory Group -->
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Tag Inventory" FontWeight="Bold" FontSize="14"/>
+                                
+                                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" Margin="0,0,0,10">
+                                    <TextBlock Text="Q Value:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                                    <ComboBox Name="cbxQBasic" Grid.Row="0" Grid.Column="1"
+                                              ItemsSource="{Binding QValues}"
+                                              SelectedIndex="{Binding SelectedQValue}"/>
+                                    
+                                    <Button Name="btnInvtBasic" Grid.Row="0" Grid.Column="2"
+                                            Content="Read Single"
+                                            Command="{Binding ReadSingleCommand}"/>
+                                    
+                                    <Button Name="btnInvtMulti" Grid.Row="1" Grid.Column="2"
+                                            Content="{Binding InventoryButtonText}"
+                                            Command="{Binding StartInventoryCommand}"/>
+                                    
+                                    <Button Name="btnStopRD" Grid.Row="1" Grid.Column="2"
+                                            Content="Stop"
+                                            Command="{Binding StopInventoryCommand}"
+                                            IsVisible="{Binding IsInventoryRunning}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- EPC Table -->
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="EPC Data" FontWeight="Bold" FontSize="14" Grid.Column="0"/>
+                                    <Button Content="Clear" Grid.Column="1" 
+                                            Command="{Binding ClearTableCommand}" 
+                                            HorizontalAlignment="Right"/>
+                                </Grid>
+                                
+                                <DataGrid Name="dgvEpcBasic" 
+                                          ItemsSource="{Binding TagData}"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          GridLinesVisibility="All"
+                                          CanUserResizeColumns="True"
+                                          Height="300">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="No." Binding="{Binding Number}" Width="50"/>
+                                        <DataGridTextColumn Header="PC" Binding="{Binding PC}" Width="80"/>
+                                        <DataGridTextColumn Header="EPC" Binding="{Binding EPC}" Width="*"/>
+                                        <DataGridTextColumn Header="CRC" Binding="{Binding CRC}" Width="80"/>
+                                        <DataGridTextColumn Header="RSSI(dB)" Binding="{Binding RSSI}" Width="100"/>
+                                        <DataGridTextColumn Header="CNT" Binding="{Binding Count}" Width="80"/>
+                                        <DataGridTextColumn Header="PER(%)" Binding="{Binding ErrorRate}" Width="100"/>
+                                        <DataGridTextColumn Header="ANT" Binding="{Binding Antenna}" Width="60"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Advanced Inventory">
+                <ScrollViewer>
+                    <StackPanel Margin="10" Spacing="10">
+                        <TextBlock Text="Advanced inventory features will be added here" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Tag Access">
+                <ScrollViewer>
+                    <StackPanel Margin="10" Spacing="10">
+                        <TextBlock Text="Tag read/write operations will be added here" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
+

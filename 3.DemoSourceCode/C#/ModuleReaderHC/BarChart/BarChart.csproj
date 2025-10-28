@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BarChart</AssemblyName>
+    <RootNamespace>BarChart</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SupportedOSPlatforms>windows;macos;linux</SupportedOSPlatforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="HBarChart.resx">
+      <DependentUpon>HBarChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BarChart.bmp" />
+  </ItemGroup>
+
+</Project>
